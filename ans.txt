@@ -1,0 +1,258 @@
+1.
+const txns = [
+  { id: 1, type: "debit",  amt: 1200 },
+  { id: 2, type: "credit", amt:  500 },
+  { id: 3, type: "debit",  amt:  800 },
+  { id: 4, type: "debit",  amt: 1500 },
+  { id: 5, type: "credit", amt:  200 }
+];
+
+const total = txns
+  .filter(txn => txn.type === "debit" && txn.amt >= 1000)
+  .reduce((sum, txn) => sum + txn.amt, 0);
+
+console.log(total);
+
+
+
+2.
+const users = [
+  { name: "Ria",   email: "ria@mail.com",   active: true },
+  { name: "Zain",  email: "zain@mail.com",  active: false },
+  { name: "Arun",  email: "arun@mail.com",  active: true },
+  { name: "Bella", email: "bella@mail.com", active: true }
+];
+
+const activeUsers= users
+.filter(user=>user.active==true)
+.map(user=>user.email)
+.sort()
+console.log(activeUsers)
+
+
+
+
+3.
+
+const articles = [
+  { id: 1, tags: ["js", "web"] },
+  { id: 2, tags: ["ai", "ml", "web"] },
+  { id: 3, tags: ["js", "devops"] }
+];
+
+const allTags= articles.flatMap(article=>article.tags)
+const tagCount= allTags.reduce((acc,tag)=>{
+acc[tag]=(acc[tag]||0)+1;
+return acc
+},{})
+
+console.log(allTags)
+console.log(tagCount)
+
+
+
+
+
+4.
+const products = [
+  { title: "A", rating: 4.2, inStock: false },
+  { title: "B", rating: 4.8, inStock: true  },
+  { title: "C", rating: 4.6, inStock: true  },
+  { title: "D", rating: 4.9, inStock: false }
+];
+
+const ValProds= products.filter(prod=>prod.inStock==true);
+    console.log(ValProds)
+const MaxRate= ValProds.reduce((max,curr)=>curr.rating>max.rating?curr:max
+)
+console.log(MaxRate)
+
+
+
+
+
+
+5.
+
+const students = [
+  { roll: 11, marks: [ 30,  25,  40] },
+  { roll: 12, marks: [ 60,  55,  70] },
+  { roll: 13, marks: [ 20,  18,  22] },
+  { roll: 14, marks: [ 45,  30,  50] }
+];
+const passMark = 33;
+const failedOnes= students.filter(student=>student.marks.every(mark=>mark<passMark))
+console.log(failedOnes)
+
+
+
+
+
+6.
+const userA = { name: "Ria" };
+const userB = { name: "Nikhil" };
+
+function say(greeting) {
+  console.log(`${greeting}, ${this.name}!`);
+}
+say.call(userA,"hello");
+say.call(userB,"hi")
+// 🔧 make changes here
+// use say.call(...) twice (once for userA, once for userB)
+
+
+
+
+7.
+function sum() {
+  let total = 0;
+  for (let i = 0; i < arguments.length; i++) {
+    total += arguments[i];
+  }
+  return total;
+}
+
+const nums = [4, 9, 1, 3];
+
+
+const result = sum.apply(null, nums);
+
+console.log(result); 
+
+
+
+
+
+
+8.
+const store = { label: "S1" };
+const values = [10, 40, 20];
+
+function maxWithLabel() {
+  const max = Math.max.apply(null, values);
+  console.log(`${this.label}: ${max}`);
+}
+
+
+maxWithLabel.apply(store);
+
+
+
+
+
+9.
+function greet(prefix, name) {
+  return `${prefix}, ${name}`;
+}
+
+
+const hey = greet.bind(null, "Hey");
+
+
+console.log(hey("Aman")); 
+
+
+
+
+10.
+const panel = {
+  id: 7,
+  click() { console.log("panel", this.id); }
+};
+
+const handler = panel.click.bind(panel); 
+
+function simulateClick(cb) { cb(); }
+
+simulateClick(handler); 
+
+
+
+
+
+11.
+const counter = {
+  n: 0,
+  inc(step) { this.n += step; }
+};
+
+const doInc = counter.inc;
+
+doInc.call(counter, 5);
+
+console.log(counter.n); 
+
+
+
+
+12.
+function multiply(a, b, c) {
+  return a * b * c;
+}
+
+const arr = [2, 3, 4];
+
+
+const result1 = multiply.apply(null, arr);
+console.log("Using apply:", result1); 
+const result2 = multiply(...arr);
+console.log("Using spread:", result2); 
+
+
+
+
+13.
+function
+number
+ReferenceError: Cannot access 'a' before initialization
+2
+err
+undefined
+undefined
+3
+9
+undefined
+10
+in
+out
+undefined
+2
+1
+2
+1
+true
+1
+2
+3
+3
+3
+0
+1
+2
+2
+undefined
+25
+25
+1
+NaN
+16
+2
+S B
+T B
+6
+1 1 2 2
+c
+d
+c
+
+
+
+
+
+
+
+
+
+
+
+
